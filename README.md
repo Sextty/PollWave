@@ -6,6 +6,8 @@ connected WebSocket clients — so it works even across multiple server instance
 
 ![stack](https://img.shields.io/badge/stack-Next.js%20·%20WebSockets%20·%20Redis%20·%20PostgreSQL-6366f1)
 
+**▶ [Try the live demo](https://portfoliowassim.vercel.app/demo/pollwave)** — runs right in your browser, no setup.
+
 ## Features
 
 - 🗳️ Create polls with 2+ options
