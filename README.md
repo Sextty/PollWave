@@ -11,6 +11,7 @@ connected WebSocket clients — so it works even across multiple server instance
 ## Features
 
 - 🗳️ Create polls with 2+ options
+- 🔒 **One vote per poll** per browser (your choice stays highlighted), 🔗 copy-share links, poll delete
 - ⚡ **Real-time results** — vote in one tab, watch bars move in another
 - 🔗 Redis pub/sub fan-out (horizontally scalable, not tied to one instance)
 - 💾 Votes/options/polls persisted in PostgreSQL

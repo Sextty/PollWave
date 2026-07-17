@@ -2,10 +2,23 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import PollCard from "../components/PollCard";
 import CreatePoll from "../components/CreatePoll";
 
+const VOTED_KEY = "pollwave_voted";
+
+function loadVoted() {
+  try {
+    return JSON.parse(localStorage.getItem(VOTED_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
 export default function Home() {
   const [polls, setPolls] = useState([]);
   const [connected, setConnected] = useState(false);
+  const [voted, setVoted] = useState({});
   const wsRef = useRef(null);
+
+  useEffect(() => setVoted(loadVoted()), []);
 
   const load = useCallback(async () => {
     const res = await fetch("/api/polls");
@@ -36,12 +49,22 @@ export default function Home() {
   }, [load]);
 
   const vote = async (pollId, optionId) => {
+    if (voted[pollId]) return; // one vote per poll per browser
+    const next = { ...voted, [pollId]: optionId };
+    setVoted(next);
+    localStorage.setItem(VOTED_KEY, JSON.stringify(next));
     await fetch(`/api/polls/${pollId}/vote`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ optionId }),
     });
     // live update arrives via WebSocket broadcast
+  };
+
+  const removePoll = async (pollId) => {
+    if (!window.confirm("Delete this poll?")) return;
+    await fetch(`/api/polls/${pollId}`, { method: "DELETE" });
+    setPolls((prev) => prev.filter((p) => p.id !== pollId));
   };
 
   const createPoll = async (question, options) => {
@@ -71,7 +94,13 @@ export default function Home() {
 
       <div className="polls">
         {polls.map((p) => (
-          <PollCard key={p.id} poll={p} onVote={vote} />
+          <PollCard
+            key={p.id}
+            poll={p}
+            onVote={vote}
+            onDelete={removePoll}
+            votedOption={voted[p.id]}
+          />
         ))}
       </div>
 

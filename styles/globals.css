@@ -33,7 +33,16 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter
 
 .polls { display: flex; flex-direction: column; gap: 16px; }
 .poll { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
-.poll-q { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+.poll-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+.poll-q { font-size: 17px; font-weight: 700; }
+.poll-tools { display: flex; gap: 6px; flex-shrink: 0; }
+.tool { background: #10131f; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 12px; }
+.tool:hover { color: var(--text); border-color: var(--accent); }
+.tool.danger:hover { color: #fca5a5; border-color: #7f1d1d; }
+.option.locked { cursor: default; }
+.option.locked:hover { border-color: var(--line); }
+.option.chosen { border-color: var(--accent); }
+.check { color: #86efac; font-weight: 700; }
 .options { display: flex; flex-direction: column; gap: 8px; }
 .option { position: relative; overflow: hidden; text-align: left; background: #10131f; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; color: var(--text); display: flex; justify-content: space-between; align-items: center; }
 .option:hover { border-color: var(--accent); }
